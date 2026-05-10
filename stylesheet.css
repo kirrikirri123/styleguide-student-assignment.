@@ -1,0 +1,536 @@
+
+/* Grundstyling för storlekar och färger */
+
+:root{
+    /* Färger */
+    --bg:#d9d7B6;;
+    --bg-behind:#5A824F;
+    --bg-dark:#5A824F;
+    --bg-accent: #FDFBD4;
+    --bg-panel:rgba(217, 215, 182, 0.89);
+    --font-color-dark:#545333;
+    --font-color-light:#FDFBD4;
+    --font-color-sharp:#292919;
+    --border-color:#878672;
+
+    /* Knappar */
+    --std-btn-bg:#5A824F;
+    --std-btn-fontcolor:#FDFBD4;
+    --std-btn-bordercolor:#FDFBD4;
+    --std-btn-border-hoov:#5A824F;
+    --std-btn-bordersize:0.15rem;
+    --btn-border-hoov-size:0.2rem;
+    --btn-color-accent:#5A824F;
+    --btn-icon-size: 0.05rem;
+
+    /* Text storlekar */
+    --font-size-base: 1rem;
+   
+    /*Marginaler*/
+    --general-padding:1rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    font-size: 16px;
+}
+
+body {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "content sidebar";
+    grid-template-columns: 1fr 15rem;
+    /* grid-template-rows: auto 1fr; */
+    height: 100vh;
+    background-color: var(--bg-behind);
+    font-family: "Playfair Display", serif;
+    color: var(--font-color-dark);
+}
+
+header {
+    grid-area: header;
+    background-color: var(--bg);
+    color:var(--font-color-dark);
+    padding: var(--general-padding);
+}
+
+main {
+    grid-area: content;
+    font-family: "Elms Sans", sans-serif;
+    overflow-y: auto;
+}
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Rubriker-------------------------------------------------------------------------------------------Rubriker--------------------------------------- */
+h1{
+     font-size: clamp(1.9rem,5.5vw, 5rem);
+     font-family: "Playfair Display", serif;
+}
+h2 {
+    font-size: clamp(1.52rem, 2.8vw, 4rem);
+    font-family: "Playfair Display", serif;
+}
+h3 {
+    font-size:clamp(1.22rem, 2.24vw, 3.2rem);
+    font-family: "Playfair Display", serif;
+}
+
+h4 {
+    font-size: 1.1rem;
+    font-family: "Elms Sans", serif;
+}
+
+p{
+    font-size: 1rem;
+
+}
+h1, h2, h3, h4 { line-height: 1.15; }
+
+/* Rubriker visnings-exemepel------------------------------------------------------------Rubriker visnings-exemepel------------------------------------ */
+.font-ex {
+    border: solid var(--border-color);
+    border-width: 0.01rem;
+    border-width: 100%;
+    margin: 0.5rem;
+    padding: 0.25rem;
+}
+
+#headline-ex {
+    background-color:var(--bg);
+    color: var(--font-color-dark);
+    font-family: "Playfair Display", serif;
+}
+
+#headline-small {
+    background-color: var(--bg);
+    color: var(--font-color-dark);
+    font-family: "Playfair Display", serif;
+}
+
+#body-ex {
+    background-color: var(--bg);
+    color: var(--font-color-sharp);
+}
+
+#text-darkmode { /* Används aldrig */
+    background-color: var(--bg-dark);
+    color:var(--font-color-light);
+}
+
+
+/* Meny - Navigationsreleterat --------------------------------------------------Meny - NAvigationsrelaterat------------------------------------------ */
+nav {
+    display: flex;
+    flex-direction: column;
+    font-family: "Elms Sans", sans-serif;
+    grid-area: sidebar;
+    padding: 0.7vw;
+    background-color:var(--bg);
+    }
+
+nav a {
+    display: block;
+    text-decoration: none;
+    padding: 0.09em;
+}
+
+nav a:hover {
+    transform: translateX(7px);
+}
+
+/* Läkar i navbar */
+.head-link {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    color: var(--font-color-dark);
+}
+
+/* Läkar i navbar */
+.under-link {
+    padding-left: 1.5em;
+    font-size: 1rem;
+    color: var(--font-color-dark);
+}
+
+/* Start-länken bla. */
+.strong {
+    font-size: 1.8em;
+    text-align: center;
+}
+
+.search {
+    text-align: end;
+    background-color:var(--bg-accent);
+    width: 80%;
+    padding: 0.2rem;
+    margin-top: 0.7rem;
+    margin-bottom: 0.7rem;
+    margin-right: 0.1rem;
+    border:0.05rem solid var(--border-color);
+
+}
+/* Main-content -relaterade element -------------------------------------------------------------Main-content element tex. förklaring, exempelblock-----*/
+/* Wrapper för blocken med info, kod osv. Ifall dem ska ligga på rad */
+.panel {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-panel);
+    width: 87%;
+    padding: 5vw;
+    margin: 0.5em;
+}
+
+/* block-element inom panel som separerar exempel */
+.guide {
+    margin: 1rem;
+}
+.wrapper-block {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+/* Övergripande klass för blocken med info, kod osv. */
+.info-box {
+    flex-wrap: wrap;
+    background-color: var(--bg);
+    font-size: 0.8rem;
+    color: var(--font-color-sharp);
+    border-radius: 2rem;
+    padding: 1.5rem;
+    margin: 0.5rem;
+    
+}
+
+/* Block med olika ramar för exempel, förklaring ochn kod */
+.example {
+    border: solid var(--border-color); 
+}
+
+.explain {
+    border:0.7px solid var(--border-color);
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  overflow-x: auto;
+}
+.code {
+    border: 0.8px dashed var(--border-color);
+}
+
+
+/* Knappar ------------------------------------------------------------------------------------Knappar----------------------------------------*/
+.icon-btn {
+    background-color: var(--std-btn-bg);
+    color: var(--std-btn-fontcolor);
+    border: var(--btn-icon-size) solid var(--std-btn-bordercolor);
+    padding: 0.19rem;
+
+}
+
+.copy-btn {
+    border: var(--btn-icon-size) solid var(--std-btn-bordercolor);
+    font-size: 2rem;
+    margin: 0.3em;
+}
+
+.std-btn {
+    min-width: 48px;
+    min-height: 48px;
+    background-color: var(--std-btn-bg);
+    color: var(--std-btn-fontcolor);
+    border:var(--std-btn-bordersize) solid var(--std-btn-bordercolor);
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.3rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    margin:0.2rem;
+}
+#std-btn{
+ font-size: 1.1rem;
+}
+
+.pos-btn {
+    background-color: var(--bg);
+    color: var(--font-color-dark);
+    border: var(--std-btn-bordersize) solid #5A824F;
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.3rem;
+    font-size: 1.1rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.neg-btn {
+    background-color: var(--bg);
+    color: var(--font-color-dark);
+    border:var(--std-btn-bordersize) solid var(--border-color);
+    padding-right: 0.7rem;
+    padding-left: 0.7rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.3rem;
+    font-size: 1.1rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.func-btn {
+    background-color: var(--bg-accent);
+    color: var(--font-color-dark);
+    border: var(--std-btn-bordersize) solid var(--btn-color-accent);
+    padding-right: 0.65rem;
+    padding-left: 0.65rem;
+    padding-top: 0.15rem;
+    padding-bottom: 0.25rem;
+    font-size: 1.1rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.std-btn:hover {
+    border:var(--btn-border-hoov-size) solid var(--std-btn-border-hoov);
+}
+
+.pos-btn:hover {
+    border:var(--btn-border-hoov-size) solid #FDFBD4;
+}
+
+.neg-btn:hover {
+     border:0.25rem solid var(--border-color);
+
+}
+
+.func-btn:hover {
+    border:var(--btn-border-hoov-size) solid #FDFBD4;
+}
+
+.copy-btn:hover {
+    transform: translate(5px, -5%)
+}
+
+.icon-btn:hover {
+    transform: scale(1.1, 1.1)
+}
+
+@keyframes spin{
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+
+}
+
+/* Ikoner-----------------------------------------------------------------------------------------------Ikoner-------------------------------- */
+
+.loading-icon{
+    animation: spin 5s linear infinite;
+    display: inline-block;
+    font-size: 2rem;
+}
+
+#icon-green{
+    color: var(--bg-behind);
+}
+#icon-gray{
+    color:var(--border-color);
+}
+
+#icon-sharp{
+    color: var(--font-color-sharp);
+}
+
+/* Tabeller ----------------------------------------------------------------------------------------------Tabeller------------------------------*/
+.long-table,
+td {
+    /* width: 100%; */
+    border: 0.5px solid var(--border-color);
+    border-collapse: collapse;
+}
+
+th {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    background-color: var(--border-color);
+    border: 0.5px solid #292919;
+    color: var(--font-color-light);
+    padding: 0.8em;
+}
+
+.long-table tr:nth-child(odd) {
+    background-color: var(--bg-accent);
+}
+
+.wide-table,
+td {
+    /* width: 100%; */
+    border: 0.5px solid var(--border-color);
+    border-collapse: collapse;
+    padding-inline: 0.5rem;
+}
+
+.wide-table td:nth-child(odd) {
+    background-color: var(--bg-accent);
+}
+
+/* Förmulär--------------------------------------------------------------------------------------Förmulär----------------------------------- */
+.form-ex{
+background-color:rgba(90, 130, 79, 0.62);
+max-width: 27rem;
+height: auto;
+padding:2rem;
+font-size:1rem;
+border:0.5px solid var(--border-color);}
+
+.input-fields{
+width: 80%;
+background-color: var(--bg-accent);
+border: none;
+padding:0.3em;
+}
+
+.form-margin{
+    margin:0.2em;
+}
+
+/*BILDER ------------------------------------------------------------------------------------------Bildrelaterat--------------------------------------*/
+#palette img {
+    width: 70%;
+}
+.img-color{
+    text-align: center;
+}
+#small-palette{
+    width:80%;
+    border:0.02em solid var(--border-color);
+}
+
+
+/* MENY exempel för att viewport inställningarna inte ska påverka exempel--------------------------Meny-visnigns exempel----------------------- */
+.menu-ex{
+    display: flex;
+    flex-direction: column;
+    width: clamp(15rem,50%,30rem);
+    height: auto;
+}
+
+ .menu-ex a{
+    display: block;
+    text-decoration: none;
+    padding: 0.09em;
+ }
+
+ .menu-ex a:hover{
+    transform: translateX(7px);
+ }
+
+ .head-link-ex {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    color: var(--font-color-dark);
+}
+
+.under-link-ex {
+    margin-left: 1.5em;
+    font-family: "Elms Sans", sans-serif;
+    font-size: 1rem;
+    color: var(--font-color-dark);
+}
+
+ /* Paneler ------------------------------------------------------------------------------------Panel-visnings exempel---------------------------- */
+.box-neutral{
+    border-top: 0.1em dashed var(--border-color);
+    padding: 0.5rem;
+}
+.box-neutral:hover{
+    transition: ease-in-out;
+    border-left:0.17em solid var(--border-color);
+    border-top: 0.17em solid var(--border-color);
+}
+.box-pos{
+    border-top: 0.1em solid #FFEB3B;
+    padding: 0.5rem;
+}
+
+.box-pos:hover{
+    transition: ease-in-out;
+    border-top: 0.3em dashed #FFEB3B;
+    border-bottom: 0.3em dashed #FFEB3B;
+}
+.box-neg{
+    border-bottom: 0.1em solid #FF5722 ;
+    padding: 0.5rem;
+}
+
+.box-neg:hover{
+    transition: ease-in-out;
+    border:0.1em solid #FF5722;
+    
+}
+
+.panel-ex {
+    width:80%;
+    border:0.05em solid var(--border-color);
+    background-color: var(--bg);
+    padding:2em;
+}
+/* Meddelenaden  visnignsex- --------------------------------------------------------------------------Meddelanden -visnignsexempel-------- */
+.message-ex{
+    width:clamp(20rem,55%,34rem);
+    border:0.05em solid var(--border-color);
+    background-color: var(--bg);
+    padding:1em;
+}
+
+.message-pos{ 
+    display: flex;
+    flex-direction: row;
+    justify-content:space-evenly;
+    border-bottom:0.2rem dashed #FFEB3B;
+    padding:0.5em;
+}
+/* Div med icon i meddelandetuan */
+#icon-pos{
+    color:#FFEB3B;
+    font-size:2.5rem;
+    font-weight:bolder;
+    align-content:flex-start;    
+}
+.message-neg{
+    display: flex;
+    flex-direction: row;
+    justify-content:space-evenly;
+    border-bottom:0.2rem solid #FF5722;
+    padding:0.5em;
+}
+/* Div med text i meddelanderutan */
+.message-text{
+    margin-right: 1.2rem;
+}
+.icon-ex{
+    font-size: 1.9rem;
+}
+
+#icon-neg{
+    color: #FF5722;
+    font-size:2.5rem;
+    align-content:flex-start;
+    
+}
+
+
+
+
